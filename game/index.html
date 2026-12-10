@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1220; color: #dfe8f5;
+    font-family: "DejaVu Sans Mono", "Courier New", monospace; }
+  body { display: flex; flex-direction: column; }
+  header { height: 48px; flex: 0 0 48px; display: flex; align-items: center; gap: 18px;
+    padding: 0 14px; background: #131c2e; border-bottom: 2px solid #2c3e5c; box-sizing: border-box; }
+  header h1 { font-size: 19px; margin: 0; color: #ffd94a; letter-spacing: 1px; white-space: nowrap; }
+  header .meta { font-size: 13px; color: #8fa3c0; white-space: nowrap; }
+  header .meta b { color: #dfe8f5; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #mapwrap { flex: 1; position: relative; min-width: 0; background: #0b1220; }
+  #game { display: block; width: 100%; height: 100%; }
+  #banner { display: none; position: absolute; top: 0; left: 0; right: 0; text-align: center;
+    background: #e58cff; color: #1a0b2e; font-weight: bold; font-size: 15px; padding: 4px 0; }
+  #menu-bar { display: none; position: absolute; left: 0; right: 0; bottom: 0; text-align: center;
+    background: #ffd94a; color: #1a1405; font-weight: bold; font-size: 15px; padding: 7px 8px; }
+  aside { flex: 0 0 320px; background: #131c2e; border-left: 2px solid #2c3e5c;
+    padding: 10px 12px; box-sizing: border-box; overflow-y: auto; font-size: 13px; line-height: 1.45; }
+  body.wide aside { display: none; }
+  aside section { margin-bottom: 12px; }
+  aside h2 { font-size: 12px; margin: 0 0 4px; color: #8fa3c0; letter-spacing: 2px; }
+  #big-at { font-size: 44px; line-height: 1; color: #ffd94a; float: left; margin: 0 10px 0 0; }
+  .bar { height: 12px; background: #0b1220; border: 1px solid #2c3e5c; margin: 3px 0; }
+  .bar > div { height: 100%; }
+  #hp-fill { background: #ff6b6b; }
+  #warmth-fill { background: #ff9a3c; }
+  .num { font-size: 12px; color: #8fa3c0; }
+  #quest-name { color: #7fd4ff; font-weight: bold; }
+  #clue-text { color: #ffd94a; }
+  #gear-list { color: #dfe8f5; }
+  #log-list div { color: #b9c6dc; border-left: 2px solid #2c3e5c; padding-left: 6px; margin-bottom: 3px; }
+  footer { flex: 0 0 32px; display: flex; align-items: center; gap: 16px; padding: 0 14px;
+    background: #131c2e; border-top: 2px solid #2c3e5c; font-size: 12px; color: #8fa3c0; box-sizing: border-box; }
+  footer .credit { margin-left: auto; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>WHEN THE MOUNTAIN CALLS</h1>
+  <span class="meta">SEED <b id="seed-label">—</b></span>
+  <span class="meta"><b id="turn-label">Turn 0</b></span>
+  <span class="meta"><b id="region-num">Region 1 of 9</b></span>
+</header>
+<main>
+  <div id="mapwrap">
+    <canvas id="game" aria-label="When the Mountain Calls: an ASCII roguelike. Move with arrow keys, stay warm or die."></canvas>
+    <div id="banner"></div>
+    <div id="menu-bar"><span id="menu-text"></span></div>
+  </div>
+  <aside id="hud">
+    <section>
+      <h2>ADVENTURER</h2>
+      <div id="big-at">@</div>
+      <div>HP <span class="num" id="hp-text">20/20</span></div>
+      <div class="bar"><div id="hp-fill" style="width:100%"></div></div>
+      <div>WARMTH <span class="num" id="warmth-text">20/20</span></div>
+      <div class="bar"><div id="warmth-fill" style="width:100%"></div></div>
+      <div class="num">Stay warm or die: every turn in the open cold drains warmth. Fires (*) warm you; the cleared trail (=) shelters you.</div>
+    </section>
+    <section>
+      <h2>REGION</h2>
+      <div id="region-name">Base Camp</div>
+    </section>
+    <section>
+      <h2>QUEST</h2>
+      <div id="quest-name">—</div>
+      <div id="quest-objective">—</div>
+    </section>
+    <section>
+      <h2>CLUE — THE TRUE WORD</h2>
+      <div id="clue-text">Not yet found.</div>
+    </section>
+    <section>
+      <h2>GEAR</h2>
+      <div id="gear-list">Nothing yet.</div>
+    </section>
+    <section>
+      <h2>LOG</h2>
+      <div id="log-list"></div>
+    </section>
+  </aside>
+</main>
+<footer>
+  <span>Arrows/WASD move · G use · U herbs · T turn back · Space wait · R restart</span>
+  <span class="credit">ASCII art: original glyphs drawn in code — no asset pack used.</span>
+</footer>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
